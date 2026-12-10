@@ -1,13 +1,11 @@
+from bisect import*
 import glob
-from bisect import bisect_left as b
-p=glob.glob("/input/*")[0]
+p=glob.glob('/input/*')[0]
 a=list(map(int,open(p).read().split()))
-t=a[0];k=1;r=[]
+t,i,o=a[0],1,[]
 for _ in range(t):
- n=a[k];k+=1;d=[]
- for x in a[k:k+n]:
-  j=b(d,x)
-  if j==len(d):d.append(x)
-  else:d[j]=x
- k+=n;r.append(str(len(d)))
-open("/output/"+p[7:-3]+".out","w").write("\n".join(r))
+ n=a[i];i+=1;d=[]
+ for x in a[i:i+n]:
+  j=bisect_left(d,x);d[j:j+1]=[x]
+ i+=n;o.append(len(d))
+open('/output/'+p[7:-3]+'.out','w').write('\n'.join(map(str,o))+'\n')
